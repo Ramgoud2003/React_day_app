@@ -1,38 +1,103 @@
-.App {
-  text-align: center;
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.app {
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  padding: 20px;
+  font-family: "Inter", sans-serif;
   color: white;
 }
-
-.App-link {
-  color: #61dafb;
+.morning {
+  background: linear-gradient(135deg, #f6d365, #fda085, #f093fb);
 }
 
-@keyframes App-logo-spin {
+.afternoon {
+  background: linear-gradient(135deg, #2193b0, #6dd5ed, #b2fefa);
+}
+
+.night {
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 50px 35px;
+  text-align: center;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+  animation: fadeUp 0.9s ease;
+}
+
+.icon {
+  font-size: 60px;
+  margin-bottom: 12px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.date {
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  opacity: 0.85;
+}
+
+.greeting {
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.name {
+  font-family: "Playfair Display", serif;
+  font-size: 44px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.line {
+  width: 60px;
+  height: 3px;
+  margin: 22px auto;
+  border-radius: 3px;
+  background: white;
+}
+
+.message {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* Animations */
+@keyframes fadeUp {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(30px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
   }
 }
